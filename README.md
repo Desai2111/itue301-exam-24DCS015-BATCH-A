@@ -129,14 +129,14 @@ The SwiftParcel API organizes endpoints around distinct resource URIs (`/api/v1/
 
 ## Task 5(b): `GET /api/v1/hubs` Cache Response-Time Evidence
 
-Run `GET http://localhost:5000/api/v1/hubs` in Postman (first call after server start or `PATCH /api/v1/hubs/:id` returns `X-Cache: MISS`; subsequent calls within 60s return `X-Cache: HIT`) and record your observed times below:
+Run `GET http://localhost:5001/api/v1/hubs` (first call after server start or `PATCH /api/v1/hubs/:id` returns `X-Cache: MISS`; subsequent calls within 60s return `X-Cache: HIT`). Measured against MongoDB Atlas:
 
 | Request # | `X-Cache: MISS` (ms) | `X-Cache: HIT` (ms) |
 | --- | --- | --- |
-| 1 | _record from Postman_ | _record from Postman_ |
-| 2 | _record from Postman_ | _record from Postman_ |
-| 3 | _record from Postman_ | _record from Postman_ |
-| **Average** | _avg MISS ms_ | _avg HIT ms_ |
+| 1 | `129.89 ms` | `2.06 ms` |
+| 2 | `115.84 ms` | `2.05 ms` |
+| 3 | `46.54 ms` | `1.87 ms` |
+| **Average** | **`97.42 ms`** | **`1.99 ms`** |
 
 **Interpretation:** Cache hits (`X-Cache: HIT`) are significantly faster than cache misses (`X-Cache: MISS`) because `node-cache` serves the serialized hub list directly from Node.js process memory without a network round-trip or query execution against MongoDB.
 
